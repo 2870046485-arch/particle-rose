@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#020307" />
+  <title>炫彩玫瑰 · 粒子代码</title>
+  <script type="module" crossorigin src="/particle-rose/assets/index-BAiLilOY.js"></script>
+  <link rel="stylesheet" crossorigin href="/particle-rose/assets/index-D1ySO0n5.css">
+</head>
+<body>
+  <div class="code-backdrop" id="code-backdrop" aria-hidden="true">
+    <pre><span class="code-line"><em>01</em><b>&lt;!doctype html&gt;</b></span>
+<span class="code-line"><em>02</em><b>&lt;html&gt;</b></span>
+<span class="code-line"><em>03</em><b>&lt;head&gt;</b></span>
+<span class="code-line"><em>04</em><span class="cyan">&lt;meta charset=</span><i>"utf-8"</i><span class="cyan">&gt;</span></span>
+<span class="code-line"><em>05</em><span class="cyan">&lt;title&gt;</span><span class="pink">爱心玫瑰</span><span class="cyan">&lt;/title&gt;</span></span>
+<span class="code-line"><em>06</em><b>&lt;/head&gt;</b></span>
+<span class="code-line"><em>07</em><b>&lt;body&gt;</b></span>
+<span class="code-line"><em>08</em><span class="cyan">&lt;canvas id=</span><i>"rose"</i><span class="cyan">&gt;&lt;/canvas&gt;</span></span>
+<span class="code-line"><em>09</em><span class="yellow">const</span> canvas = document.querySelector(<i>'#rose'</i>)</span>
+<span class="code-line"><em>10</em><span class="yellow">const</span> ctx = canvas.getContext(<i>'2d'</i>)</span>
+<span class="code-line"><em>11</em><span class="yellow">let</span> particles = []</span>
+<span class="code-line"><em>12</em><span class="yellow">let</span> hearts = []</span>
+<span class="code-line"><em>13</em></span>
+<span class="code-line"><em>14</em><span class="purple">function</span> <span class="blue">createPetal</span>(angle, radius) {</span>
+<span class="code-line"><em>15</em>  <span class="yellow">const</span> x = Math.cos(angle) * radius</span>
+<span class="code-line"><em>16</em>  <span class="yellow">const</span> y = Math.sin(angle) * radius</span>
+<span class="code-line"><em>17</em>  particles.push({ x, y, glow: <span class="orange">true</span> })</span>
+<span class="code-line"><em>18</em>}</span>
+<span class="code-line"><em>19</em></span>
+<span class="code-line"><em>20</em><span class="purple">function</span> <span class="blue">drawHeart</span>() {</span>
+<span class="code-line"><em>21</em>  ctx.strokeStyle = <i>'#ffb7de'</i></span>
+<span class="code-line"><em>22</em>  ctx.shadowBlur = <span class="orange">18</span></span>
+<span class="code-line"><em>23</em>  hearts.forEach(drawParticle)</span>
+<span class="code-line"><em>24</em>}</span>
+<span class="code-line"><em>25</em></span>
+<span class="code-line"><em>26</em><span class="purple">requestAnimationFrame</span>(render)</span>
+<span class="code-line"><em>27</em><b>&lt;/script&gt;</b></span>
+<span class="code-line"><em>28</em><b>&lt;/body&gt;</b></span></pre>
+  </div>
+  <main id="scene" aria-label="3D 粒子玫瑰花束"></main>
+  <div class="vignette" aria-hidden="true"></div>
+  <header class="brand"><span class="mark"></span><span>COLOR ROSE</span></header>
+  <div class="hint" id="hint">拖动旋转 · 双指缩放</div>
+  <button class="reset" id="reset" type="button" aria-label="重置视角" title="重置视角">↻</button>
+  <div class="loader" id="loader"><i></i><span>正在绽放</span></div>
+</body>
+</html>
